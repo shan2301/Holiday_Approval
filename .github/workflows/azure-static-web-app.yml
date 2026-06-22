@@ -1,11 +1,9 @@
 name: Deploy Frontend to Azure Static Web Apps
 
+# Manual deploy — configure AZURE_STATIC_WEB_APPS_API_TOKEN first.
+# See DEPLOYMENT.md
+
 on:
-  push:
-    branches: [main]
-    paths:
-      - leave-management-ui/**
-      - .github/workflows/azure-static-web-app.yml
   workflow_dispatch:
 
 jobs:
@@ -14,6 +12,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Verify Azure secret
+        run: |
+          if [ -z "${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}" ]; then
+            echo "::error::Missing secret AZURE_STATIC_WEB_APPS_API_TOKEN. See DEPLOYMENT.md"
+            exit 1
+          fi
 
       - name: Setup Node
         uses: actions/setup-node@v4

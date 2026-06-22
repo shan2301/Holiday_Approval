@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  backend:
+    name: Build API
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        working-directory: backend/LeaveManagement.API
+        run: dotnet restore
+
+      - name: Build
+        working-directory: backend/LeaveManagement.API
+        run: dotnet build -c Release --no-restore
+
+  frontend:
+    name: Build UI
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: leave-management-ui/package-lock.json
+
+      - name: Install and build
+        working-directory: leave-management-ui
+        run: |
+          npm ci
+          npm run build -- --configuration=production

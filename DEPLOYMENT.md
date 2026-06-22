@@ -178,6 +178,28 @@ Cors__AllowedOrigins__1=https://your-app.vercel.app
 
 ---
 
+## GitHub Actions
+
+### CI (automatic on every push)
+
+`.github/workflows/ci.yml` builds the API and Angular app. No secrets required.
+
+### Azure deploy (manual)
+
+Deploy workflows run only when you trigger them from **Actions → Run workflow**. Configure secrets first:
+
+| Workflow | Required secrets | Optional vars |
+|----------|------------------|---------------|
+| `azure-api.yml` | `AZURE_WEBAPP_PUBLISH_PROFILE` | Update `AZURE_WEBAPP_NAME` in workflow |
+| `azure-api-docker.yml` | `AZURE_CREDENTIALS`, `AZURE_CONTAINER_REGISTRY` | Use zip deploy OR Docker, not both |
+| `azure-static-web-app.yml` | `AZURE_STATIC_WEB_APPS_API_TOKEN` | `API_URL` repository variable |
+
+**Get publish profile:** Azure Portal → App Service → Download publish profile  
+**Get SWA token:** Azure Portal → Static Web App → Manage deployment token  
+**Get ACR credentials:** `az ad sp create-for-rbac` + ACR name
+
+---
+
 ## Environment variable reference
 
 ASP.NET Core uses `__` for nested config:
