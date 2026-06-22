@@ -186,17 +186,35 @@ Cors__AllowedOrigins__1=https://your-app.vercel.app
 
 ### Azure deploy (manual)
 
-Deploy workflows run only when you trigger them from **Actions → Run workflow**. Configure secrets first:
+Deploy workflows run only when you trigger them from **Actions → Run workflow**.
 
-| Workflow | Required secrets | Optional vars |
-|----------|------------------|---------------|
-| `azure-api.yml` | `AZURE_WEBAPP_PUBLISH_PROFILE` | Update `AZURE_WEBAPP_NAME` in workflow |
-| `azure-api-docker.yml` | `AZURE_CREDENTIALS`, `AZURE_CONTAINER_REGISTRY` | Use zip deploy OR Docker, not both |
-| `azure-static-web-app.yml` | `AZURE_STATIC_WEB_APPS_API_TOKEN` | `API_URL` repository variable |
+#### 1. Add repository variables
 
-**Get publish profile:** Azure Portal → App Service → Download publish profile  
-**Get SWA token:** Azure Portal → Static Web App → Manage deployment token  
-**Get ACR credentials:** `az ad sp create-for-rbac` + ACR name
+Go to **GitHub → Settings → Secrets and variables → Actions → Variables**:
+
+| Variable | Example | Required for |
+|----------|---------|--------------|
+| `AZURE_WEBAPP_NAME` | `leave-api-prod` | API deploy (exact App Service name) |
+| `API_URL` | `https://leave-api-prod.azurewebsites.net/api` | Frontend build |
+
+#### 2. Add repository secrets
+
+Same page → **Secrets** tab:
+
+| Secret | How to get it |
+|--------|----------------|
+| `AZURE_WEBAPP_PUBLISH_PROFILE` | Azure Portal → **App Service** → **Download publish profile** (top toolbar). Paste the entire XML file contents. |
+| `AZURE_STATIC_WEB_APPS_API_TOKEN` | Azure Portal → **Static Web App** → **Manage deployment token** → copy token |
+
+#### 3. Run deploy workflows
+
+1. Open **Actions** tab on GitHub
+2. Select **Deploy API to Azure App Service** → **Run workflow** → **Run workflow**
+3. Wait for green, then select **Deploy Frontend to Azure Static Web Apps** → **Run workflow**
+
+Use **zip deploy** (`azure-api.yml`) OR **Docker** (`azure-api-docker.yml`), not both.
+
+**Docker-only secrets:** `AZURE_CREDENTIALS` (service principal JSON), `AZURE_CONTAINER_REGISTRY` (ACR name without `.azurecr.io`)
 
 ---
 

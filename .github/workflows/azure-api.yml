@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  AZURE_WEBAPP_NAME: your-leave-api
+  AZURE_WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
   DOTNET_VERSION: '8.0.x'
 
 jobs:
@@ -21,6 +21,10 @@ jobs:
         run: |
           if [ -z "${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}" ]; then
             echo "::error::Missing secret AZURE_WEBAPP_PUBLISH_PROFILE. See DEPLOYMENT.md"
+            exit 1
+          fi
+          if [ -z "${{ vars.AZURE_WEBAPP_NAME }}" ]; then
+            echo "::error::Missing repository variable AZURE_WEBAPP_NAME (your App Service name)"
             exit 1
           fi
 
