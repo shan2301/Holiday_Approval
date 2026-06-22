@@ -1,0 +1,111 @@
+<div class="app-page">
+
+  <header class="app-page-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+    <div>
+      <h1 class="mb-0">Calendar</h1>
+      <p class="app-page-subtitle mb-0 mt-1">View leaves and bank holidays</p>
+    </div>
+
+    <ul
+      class="nav nav-pills mb-0"
+      *ngIf="auth.isManager()">
+
+      <li class="nav-item me-2">
+
+        <button
+          class="nav-link"
+          [class.active]="viewMode === 'my'"
+          (click)="setView('my')">
+
+          My Calendar
+        </button>
+
+      </li>
+
+      <li class="nav-item">
+
+        <button
+          class="nav-link"
+          [class.active]="viewMode === 'team'"
+          (click)="setView('team')">
+
+          Team Calendar
+        </button>
+
+      </li>
+
+    </ul>
+
+  </header>
+
+  <div class="d-flex flex-wrap gap-3 mb-3">
+
+    <span class="d-flex align-items-center gap-2">
+
+      <span
+        class="legend-swatch"
+        style="background-color: #ff3b30;">
+      </span>
+
+      Bank Holidays
+    </span>
+
+    <span class="d-flex align-items-center gap-2">
+
+      <span
+        class="legend-swatch"
+        style="background-color: #0071e3;">
+      </span>
+
+      Approved Leaves
+    </span>
+
+    <span class="d-flex align-items-center gap-2">
+
+      <span
+        class="legend-swatch"
+        style="background-color: #ff9500;">
+      </span>
+
+      Pending Leaves
+    </span>
+
+    <span class="d-flex align-items-center gap-2">
+
+      <span
+        class="legend-swatch"
+        style="background-color: #86868b;">
+      </span>
+
+      Rejected Leaves
+    </span>
+
+  </div>
+
+  <div
+    *ngIf="loading"
+    class="alert alert-info">
+
+    Loading calendar...
+  </div>
+
+  <div
+    *ngIf="error"
+    class="alert alert-danger">
+
+    {{ error }}
+  </div>
+
+  <div
+    class="card p-4 calendar-card"
+    *ngIf="!error">
+
+    <full-calendar
+      [options]="calendarOptions"
+      [events]="calendarEvents">
+    </full-calendar>
+
+  </div>
+
+</div>

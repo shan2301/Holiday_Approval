@@ -1,0 +1,20 @@
+{
+  "Seed": {
+    "Enabled": true,
+    "AdminEmail": "admin@yourcompany.com",
+    "AdminPassword": "ChangeMe@123",
+    "AdminFirstName": "Admin",
+    "AdminLastName": "User",
+    "DefaultDepartmentName": "Administration"
+  },
+  "Email": {
+    "Enabled": false,
+    "Provider": "Smtp"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}

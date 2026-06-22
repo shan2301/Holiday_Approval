@@ -1,0 +1,51 @@
+<div class="apple-login-page">
+
+  <div class="apple-login-card">
+
+    <div class="apple-login-logo">🗓</div>
+
+    <h2>Leave Management</h2>
+
+    <p class="apple-login-subtitle">
+      Sign in to manage your leave
+    </p>
+
+    <form [formGroup]="form">
+
+      <div class="mb-3">
+
+        <label>Email</label>
+
+        <input
+          class="form-control"
+          type="email"
+          placeholder="you@company.com"
+          formControlName="email">
+
+      </div>
+
+      <div class="mb-4">
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          class="form-control"
+          placeholder="Enter your password"
+          formControlName="password">
+
+      </div>
+
+      <button
+        class="btn btn-primary w-100"
+        (click)="login()">
+
+        Sign In
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,60 @@
+<div class="app-page">
+
+  <h2>Audit History</h2>
+
+  <p class="text-muted">
+    HR-only view of system activity.
+  </p>
+
+  <div
+    *ngIf="loading"
+    class="alert alert-info">
+
+    Loading audit history...
+  </div>
+
+  <div
+    *ngIf="error"
+    class="alert alert-danger">
+
+    {{ error }}
+  </div>
+
+  <div
+    *ngIf="!loading && entries.length === 0"
+    class="alert alert-warning">
+
+    No audit entries found.
+  </div>
+
+  <table
+    *ngIf="!loading && entries.length > 0"
+    class="table table-bordered table-hover">
+
+    <thead class="table-light">
+
+      <tr>
+        <th>User</th>
+        <th>Action</th>
+        <th>Date</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let entry of entries">
+
+        <td>{{ displayUser(entry.performedByName) }}</td>
+
+        <td>{{ displayAction(entry) }}</td>
+
+        <td>{{ displayDate(entry.createdDate) }}</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

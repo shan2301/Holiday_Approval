@@ -1,0 +1,176 @@
+<div class="app-page">
+
+  <header class="app-page-header">
+
+    <h1>Reporting Dashboard</h1>
+
+    <p class="app-page-subtitle">
+      Leave analytics and insights
+    </p>
+
+  </header>
+
+  <div
+    *ngIf="loading"
+    class="alert alert-info">
+
+    Loading reports...
+  </div>
+
+  <div
+    *ngIf="error"
+    class="alert alert-danger">
+
+    {{ error }}
+  </div>
+
+  <ng-container *ngIf="reports && !loading">
+
+    <div class="row g-3 mb-4">
+
+      <div class="col-md-3">
+
+        <div class="card p-3 text-center border-primary">
+
+          <h3 class="mb-0">{{ reports.totalEmployees }}</h3>
+
+          <small>Total Employees</small>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="card p-3 text-center border-warning">
+
+          <h3 class="mb-0">{{ reports.pendingRequests }}</h3>
+
+          <small>Pending Requests</small>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="card p-3 text-center border-success">
+
+          <h3 class="mb-0">{{ reports.approvedRequests }}</h3>
+
+          <small>Approved Requests</small>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <div class="card p-3 text-center border-danger">
+
+          <h3 class="mb-0">{{ reports.rejectedRequests }}</h3>
+
+          <small>Rejected Requests</small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-lg-6">
+
+        <div class="card p-3 h-100">
+
+          <h5 class="mb-3">Leaves By Month</h5>
+
+          <div style="position: relative; height: 300px;">
+
+            <canvas
+              baseChart
+              type="bar"
+              [data]="leavesByMonthChart"
+              [options]="barChartOptions">
+            </canvas>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="card p-3 h-100">
+
+          <h5 class="mb-3">Leaves By Department</h5>
+
+          <div style="position: relative; height: 300px;">
+
+            <canvas
+              baseChart
+              type="bar"
+              [data]="leavesByDepartmentChart"
+              [options]="barChartOptions">
+            </canvas>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="card p-3 h-100">
+
+          <h5 class="mb-3">
+            Approval Rate
+            <span class="text-muted fs-6">
+              ({{ reports.approvalRate }}%)
+            </span>
+          </h5>
+
+          <div style="position: relative; height: 300px;">
+
+            <canvas
+              baseChart
+              type="doughnut"
+              [data]="approvalRateChart"
+              [options]="doughnutChartOptions">
+            </canvas>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="card p-3 h-100">
+
+          <h5 class="mb-3">Most Used Leave Type</h5>
+
+          <div style="position: relative; height: 300px;">
+
+            <canvas
+              baseChart
+              type="bar"
+              [data]="leaveTypeChart"
+              [options]="barChartOptions">
+            </canvas>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>

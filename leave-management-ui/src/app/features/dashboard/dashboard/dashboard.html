@@ -1,0 +1,306 @@
+<div class="app-page">
+
+  <header class="app-page-header">
+
+    <h1>Dashboard</h1>
+
+    <p class="app-page-subtitle">
+      Your leave overview at a glance
+    </p>
+
+  </header>
+
+  <div
+    *ngIf="loading"
+    class="alert alert-info">
+
+    Loading dashboard...
+  </div>
+
+  <div
+    *ngIf="error"
+    class="alert alert-danger">
+
+    {{ error }}
+  </div>
+
+  <ng-container *ngIf="summary && !loading">
+
+    <section
+      class="apple-section"
+      *ngIf="auth.isManager() && summary.manager">
+
+      <h2 class="apple-section-title">Manager Overview</h2>
+
+      <div class="apple-stat-grid">
+
+        <div class="apple-stat-card">
+
+          <div class="stat-value">
+            {{ summary.manager.teamSize }}
+          </div>
+
+          <div class="stat-label">Team Members</div>
+
+        </div>
+
+        <a
+          class="apple-stat-card accent-warning"
+          routerLink="/team-requests">
+
+          <div class="stat-value">
+            {{ summary.manager.pendingApprovals }}
+          </div>
+
+          <div class="stat-label">Team Pending</div>
+
+        </a>
+
+        <div class="apple-stat-card accent-blue">
+
+          <div class="stat-value">
+            {{ summary.manager.teamOnLeaveToday }}
+          </div>
+
+          <div class="stat-label">On Leave Today</div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="apple-section">
+
+      <h2 class="apple-section-title">My Leave Status</h2>
+
+      <div class="apple-stat-grid">
+
+        <div class="apple-stat-card accent-warning">
+
+          <div class="stat-value">
+            {{ summary.employee.pendingLeaves }}
+          </div>
+
+          <div class="stat-label">Pending</div>
+
+        </div>
+
+        <div class="apple-stat-card accent-success">
+
+          <div class="stat-value">
+            {{ summary.employee.approvedLeaves }}
+          </div>
+
+          <div class="stat-label">Approved</div>
+
+        </div>
+
+        <div class="apple-stat-card accent-danger">
+
+          <div class="stat-value">
+            {{ summary.employee.rejectedLeaves }}
+          </div>
+
+          <div class="stat-label">Rejected</div>
+
+        </div>
+
+        <div class="apple-stat-card accent-muted">
+
+          <div class="stat-value">
+            {{ summary.employee.cancelledLeaves }}
+          </div>
+
+          <div class="stat-label">Cancelled</div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <div class="row g-4 mb-4">
+
+      <div
+        class="col-md-6"
+        *ngIf="auth.isEmployee() || auth.isManager()">
+
+        <app-leave-balance-widget />
+
+      </div>
+
+      <div
+        class="col-md-6"
+        [class.col-md-12]="auth.isHr()">
+
+        <div class="card p-4 h-100">
+
+          <h4 class="apple-card-title">Quick Actions</h4>
+
+          <div class="apple-action-list">
+
+            <a class="btn btn-success" routerLink="/apply-leave">Apply Leave</a>
+
+            <a class="btn btn-primary" routerLink="/my-leaves">My Leaves</a>
+
+            <a class="btn btn-outline-primary" routerLink="/calendar">Calendar</a>
+
+            <a class="btn btn-outline-secondary" routerLink="/profile">Profile</a>
+
+            <a
+              *ngIf="auth.isManager()"
+              class="btn btn-warning"
+              routerLink="/team-requests">
+
+              Team Requests
+            </a>
+
+            <a
+              *ngIf="auth.isHr()"
+              class="btn btn-warning"
+              routerLink="/hr-requests">
+
+              All Requests
+            </a>
+
+            <a
+              *ngIf="auth.isHr()"
+              class="btn btn-outline-secondary"
+              routerLink="/reports">
+
+              Reports
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <section
+      class="apple-section"
+      *ngIf="summary.admin">
+
+      <h2 class="apple-section-title">HR / Admin Overview</h2>
+
+      <div class="apple-stat-grid">
+
+        <div class="apple-stat-card">
+
+          <div class="stat-value">
+            {{ summary.admin.totalEmployees }}
+          </div>
+
+          <div class="stat-label">Active Employees</div>
+
+        </div>
+
+        <div class="apple-stat-card accent-warning">
+
+          <div class="stat-value">
+            {{ summary.admin.totalPendingLeaves }}
+          </div>
+
+          <div class="stat-label">All Pending Leaves</div>
+
+        </div>
+
+        <div class="card p-3">
+
+          <h6 class="text-muted mb-3">By Status</h6>
+
+          <div
+            *ngFor="let item of summary.admin.leavesByStatus"
+            class="d-flex justify-content-between py-1">
+
+            <span>{{ item.status }}</span>
+
+            <strong>{{ item.count }}</strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="apple-section">
+
+      <div class="card p-4">
+
+        <h4 class="apple-card-title">Upcoming Leaves (14 days)</h4>
+
+        <div
+          class="apple-table-wrap"
+          *ngIf="upcomingLeaves.length > 0">
+
+          <table class="table table-hover mb-0">
+
+            <thead>
+
+              <tr>
+                <th>Employee</th>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Status</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let leave of upcomingLeaves">
+
+                <td>{{ leave.employeeName }}</td>
+
+                <td>{{ leave.leaveTypeName }}</td>
+
+                <td>{{ leave.startDate | date }}</td>
+
+                <td>{{ leave.endDate | date }}</td>
+
+                <td>
+
+                  <span
+                    class="badge bg-warning"
+                    *ngIf="leave.status === 'Pending'">
+
+                    Pending
+                  </span>
+
+                  <span
+                    class="badge bg-success"
+                    *ngIf="leave.status === 'Approved'">
+
+                    Approved
+                  </span>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p
+          class="apple-empty mb-0"
+          *ngIf="upcomingLeaves.length === 0">
+
+          No upcoming leaves in the next 14 days.
+        </p>
+
+      </div>
+
+    </section>
+
+  </ng-container>
+
+</div>

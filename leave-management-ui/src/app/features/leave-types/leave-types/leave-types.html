@@ -1,0 +1,204 @@
+<div class="app-page">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="mb-0">Leave Types</h2>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="toggleForm()">
+
+      {{ showForm ? 'Cancel' : 'Add Leave Type' }}
+    </button>
+
+  </div>
+
+  <div
+    *ngIf="success"
+    class="alert alert-success">
+
+    {{ success }}
+  </div>
+
+  <div
+    *ngIf="error"
+    class="alert alert-danger">
+
+    {{ error }}
+  </div>
+
+  <div
+    *ngIf="showForm"
+    class="card mb-4">
+
+    <div class="card-body">
+
+      <h5 class="card-title">
+        {{ editingId ? 'Edit Leave Type' : 'Add Leave Type' }}
+      </h5>
+
+      <form
+        [formGroup]="form"
+        (ngSubmit)="saveLeaveType()">
+
+        <div class="row g-3">
+
+          <div class="col-md-4">
+
+            <label class="form-label">Name</label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="name"
+              placeholder="e.g. Annual Leave">
+
+          </div>
+
+          <div class="col-md-4">
+
+            <label class="form-label">Allowed Days</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="allowedDays"
+              min="0">
+
+            <small class="text-muted">
+              Days allocated per employee per year
+            </small>
+
+          </div>
+
+          <div class="col-md-4 d-flex align-items-end">
+
+            <div class="form-check">
+
+              <input
+                type="checkbox"
+                class="form-check-input"
+                formControlName="isActive"
+                id="isActive">
+
+              <label
+                class="form-check-label"
+                for="isActive">
+
+                Active
+              </label>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="mt-3">
+
+          <button
+            type="submit"
+            class="btn btn-success"
+            [disabled]="form.invalid || saving">
+
+            {{ saving ? 'Saving...' : (editingId ? 'Update' : 'Create') }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <div
+    *ngIf="loading"
+    class="alert alert-info">
+
+    Loading leave types...
+  </div>
+
+  <div
+    *ngIf="!loading && leaveTypes.length === 0"
+    class="alert alert-warning">
+
+    No leave types found. Add a leave type to get started.
+  </div>
+
+  <table
+    *ngIf="!loading && leaveTypes.length > 0"
+    class="table table-bordered align-middle">
+
+    <thead>
+
+      <tr>
+        <th>Name</th>
+        <th>Allowed Days</th>
+        <th>Total Requests</th>
+        <th>Approved</th>
+        <th>Days Used</th>
+        <th>Remaining Pool</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let type of leaveTypes">
+
+        <td>{{ type.name }}</td>
+
+        <td>{{ type.allowedDays }}</td>
+
+        <td>{{ type.totalRequests ?? 0 }}</td>
+
+        <td>{{ type.approvedRequests ?? 0 }}</td>
+
+        <td>{{ usedDays(type) }}</td>
+
+        <td>{{ remainingDays(type) }}</td>
+
+        <td>
+
+          <span
+            class="badge"
+            [class.bg-success]="type.isActive"
+            [class.bg-secondary]="!type.isActive">
+
+            {{ type.isActive ? 'Active' : 'Inactive' }}
+          </span>
+
+        </td>
+
+        <td>
+
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-primary me-2"
+            (click)="startEdit(type)">
+
+            Edit
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-danger"
+            *ngIf="type.isActive"
+            (click)="deactivate(type)">
+
+            Deactivate
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

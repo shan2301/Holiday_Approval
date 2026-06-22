@@ -1,0 +1,149 @@
+<nav class="apple-navbar navbar navbar-expand-lg sticky-top">
+
+  <div class="container">
+
+    <a
+      class="navbar-brand"
+      routerLink="/dashboard">
+
+      Leave Management
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-label="Toggle navigation">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div
+      class="collapse navbar-collapse"
+      id="mainNav">
+
+      <ul class="navbar-nav me-auto">
+
+        <ng-container *ngIf="isEmployee()">
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/my-leaves" routerLinkActive="active">My Leaves</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/apply-leave" routerLinkActive="active">Apply Leave</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/calendar" routerLinkActive="active">Calendar</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/profile" routerLinkActive="active">Profile</a>
+          </li>
+
+        </ng-container>
+
+        <ng-container *ngIf="isManager()">
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/my-leaves" routerLinkActive="active">My Leaves</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/apply-leave" routerLinkActive="active">Apply Leave</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/team-requests" routerLinkActive="active">Team Requests</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/calendar" routerLinkActive="active">Calendar</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/profile" routerLinkActive="active">Profile</a>
+          </li>
+
+        </ng-container>
+
+        <ng-container *ngIf="isHr()">
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/users" routerLinkActive="active">Users</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/managers" routerLinkActive="active">Managers</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/leave-types" routerLinkActive="active">Leave Types</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/bank-holidays" routerLinkActive="active">Bank Holidays</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/hr-requests" routerLinkActive="active">HR Requests</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/reports" routerLinkActive="active">Reports</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/audit-history" routerLinkActive="active">Audit History</a>
+          </li>
+
+        </ng-container>
+
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+
+        <span
+          class="apple-user-pill"
+          *ngIf="role">
+
+          <span class="apple-user-avatar">
+            {{ role.charAt(0) }}
+          </span>
+
+          {{ role }}
+        </span>
+
+        <button
+          class="btn btn-outline-light"
+          (click)="logout()">
+
+          Sign Out
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<main class="app-main">
+  <router-outlet />
+</main>

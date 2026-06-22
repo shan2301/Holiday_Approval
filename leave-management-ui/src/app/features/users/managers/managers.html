@@ -1,0 +1,62 @@
+<div class="app-page">
+
+  <h2>Managers</h2>
+
+  <div
+    *ngIf="loading"
+    class="alert alert-info">
+
+    Loading managers...
+  </div>
+
+  <div
+    *ngIf="error"
+    class="alert alert-danger">
+
+    {{ error }}
+  </div>
+
+  <table
+    *ngIf="!loading && managers.length > 0"
+    class="table table-bordered">
+
+    <thead>
+
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let manager of managers">
+
+        <td>{{ manager.id }}</td>
+
+        <td>
+          {{ manager.firstName }}
+          {{ manager.lastName }}
+        </td>
+
+        <td>{{ manager.email }}</td>
+
+        <td>{{ departmentName(manager.departmentId) }}</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <div
+    *ngIf="!loading && managers.length === 0"
+    class="alert alert-warning">
+
+    No managers found.
+  </div>
+
+</div>

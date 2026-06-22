@@ -1,0 +1,119 @@
+<div class="app-page">
+
+  <header class="app-page-header">
+
+    <h1>Apply Leave</h1>
+
+    <p class="app-page-subtitle">
+      Submit a new leave request
+    </p>
+
+  </header>
+
+  <div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+      <div class="card p-4">
+
+        <div *ngIf="loading" class="alert alert-info">
+          Loading leave types...
+        </div>
+
+        <div *ngIf="error" class="alert alert-danger">
+          {{ error }}
+        </div>
+
+        <form
+          [formGroup]="form"
+          *ngIf="!loading && !error">
+
+          <div class="mb-3">
+
+            <label>Leave Type</label>
+
+            <select
+              class="form-select"
+              formControlName="leaveTypeId">
+
+              <option [ngValue]="null" disabled>
+                Select leave type
+              </option>
+
+              <option
+                *ngFor="let type of leaveTypes"
+                [ngValue]="type.id">
+
+                {{ type.name }} ({{ type.allowedDays }} days max)
+
+              </option>
+
+            </select>
+
+            <small
+              class="text-muted"
+              *ngIf="getRemainingDays(form.value.leaveTypeId ?? null) !== null">
+
+              Remaining: {{ getRemainingDays(form.value.leaveTypeId ?? null) }} days
+
+            </small>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+              <label>Start Date</label>
+
+              <input
+                type="date"
+                class="form-control"
+                formControlName="startDate">
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+              <label>End Date</label>
+
+              <input
+                type="date"
+                class="form-control"
+                formControlName="endDate">
+
+            </div>
+
+          </div>
+
+          <div class="mb-4">
+
+            <label>Reason</label>
+
+            <textarea
+              rows="4"
+              class="form-control"
+              placeholder="Brief reason for your leave"
+              formControlName="reason">
+            </textarea>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-success w-100"
+            (click)="applyLeave()">
+
+            Submit Leave Request
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

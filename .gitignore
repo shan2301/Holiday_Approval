@@ -1,0 +1,10 @@
+.env
+*.user
+**/bin/
+**/obj/
+**/node_modules/
+leave-management-ui/dist/
+leave-management-ui/.angular/
+
+# Local secrets — use *.example.json templates
+backend/LeaveManagement.API/appsettings.Development.json

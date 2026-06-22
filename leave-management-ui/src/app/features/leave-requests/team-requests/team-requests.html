@@ -1,0 +1,100 @@
+<div class="app-page">
+
+  <header class="app-page-header">
+
+    <h1>Team Requests</h1>
+
+    <p class="app-page-subtitle">
+      View and action leave requests from your team
+    </p>
+
+  </header>
+
+  <div *ngIf="loading" class="alert alert-info">
+    Loading team requests...
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <div *ngIf="message" class="alert alert-success">
+    {{ message }}
+  </div>
+
+  <div
+    *ngIf="!loading && requests.length === 0"
+    class="card p-4">
+
+    <p class="apple-empty mb-0">
+      No team leave requests found.
+    </p>
+
+  </div>
+
+  <div
+    class="apple-table-wrap"
+    *ngIf="!loading && requests.length > 0">
+
+    <table class="table table-hover mb-0">
+
+      <thead>
+
+        <tr>
+          <th>Employee</th>
+          <th>Type</th>
+          <th>Dates</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let leave of requests">
+
+          <td>{{ leave.employeeName || '—' }}</td>
+
+          <td>{{ leave.leaveType || '—' }}</td>
+
+          <td>{{ formatDates(leave) }}</td>
+
+          <td>{{ leave.reason }}</td>
+
+          <td>
+
+            <span class="badge bg-warning" *ngIf="leave.status === 'Pending'">Pending</span>
+
+            <span class="badge bg-success" *ngIf="leave.status === 'Approved'">Approved</span>
+
+            <span class="badge bg-danger" *ngIf="leave.status === 'Rejected'">Rejected</span>
+
+            <span class="badge bg-secondary" *ngIf="leave.status === 'Cancelled'">Cancelled</span>
+
+          </td>
+
+          <td>
+
+            <ng-container *ngIf="canAct(leave)">
+
+              <button class="btn btn-sm btn-success me-2" (click)="approve(leave.id)">Approve</button>
+
+              <button class="btn btn-sm btn-danger" (click)="reject(leave.id)">Reject</button>
+
+            </ng-container>
+
+            <span *ngIf="!canAct(leave)" class="text-muted">—</span>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

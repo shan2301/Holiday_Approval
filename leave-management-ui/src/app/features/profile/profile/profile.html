@@ -1,0 +1,73 @@
+<div class="app-page">
+
+  <header class="app-page-header">
+
+    <h1>Profile</h1>
+
+    <p class="app-page-subtitle">
+      Your account details and leave balances
+    </p>
+
+  </header>
+
+  <div class="card p-4" style="max-width: 480px;">
+
+    <div class="mb-3">
+
+      <small class="text-muted d-block">Email</small>
+
+      <span class="fw-medium">{{ auth.getEmail() }}</span>
+
+    </div>
+
+    <div class="mb-4">
+
+      <small class="text-muted d-block">Role</small>
+
+      <span class="badge bg-secondary">{{ roleLabel() }}</span>
+
+    </div>
+
+    <h5 class="apple-card-title">Leave Balances</h5>
+
+    <div
+      class="apple-table-wrap"
+      *ngIf="balances.length > 0">
+
+      <table class="table table-sm mb-0">
+
+        <thead>
+
+          <tr>
+            <th>Type</th>
+            <th>Remaining</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let balance of balances">
+
+            <td>{{ balance.leaveTypeName }}</td>
+
+            <td>{{ balance.remainingDays }} days</td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p
+      class="apple-empty py-3 mb-0"
+      *ngIf="balances.length === 0">
+
+      No leave balances available.
+    </p>
+
+  </div>
+
+</div>

@@ -1,0 +1,198 @@
+<div class="app-page">
+
+  <h2>Team Leave Requests</h2>
+
+  <div
+    *ngIf="loading"
+    class="alert alert-info">
+
+    Loading pending requests...
+  </div>
+
+  <div
+    *ngIf="error"
+    class="alert alert-danger">
+
+    {{ error }}
+  </div>
+
+  <div
+    *ngIf="message"
+    class="alert alert-success">
+
+    {{ message }}
+  </div>
+
+  <ul
+    class="nav nav-tabs mb-3"
+    *ngIf="auth.canApproveLeaves()">
+
+    <li class="nav-item">
+
+      <button
+        class="nav-link"
+        [class.active]="activeTab === 'team'"
+        (click)="setTab('team')">
+
+        Team Pending
+        ({{ teamPending.length }})
+
+      </button>
+
+    </li>
+
+    <li
+      class="nav-item"
+      *ngIf="auth.isHRAdmin()">
+
+      <button
+        class="nav-link"
+        [class.active]="activeTab === 'hr'"
+        (click)="setTab('hr')">
+
+        Manager / HR Queue
+        ({{ hrPending.length }})
+
+      </button>
+
+    </li>
+
+  </ul>
+
+  <ng-container *ngIf="activeTab === 'team'">
+
+    <div
+      *ngIf="!loading && teamPending.length === 0"
+      class="alert alert-warning">
+
+      No team pending leave requests.
+    </div>
+
+    <table
+      *ngIf="teamPending.length > 0"
+      class="table table-bordered">
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Reason</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let leave of teamPending">
+
+          <td>{{ leave.id }}</td>
+
+          <td>{{ leave.startDate | date }}</td>
+
+          <td>{{ leave.endDate | date }}</td>
+
+          <td>{{ leave.reason }}</td>
+
+          <td>
+
+            <button
+              class="btn btn-sm btn-success me-2"
+              (click)="approve(leave.id)">
+
+              Approve
+            </button>
+
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="reject(leave.id)">
+
+              Reject
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </ng-container>
+
+  <ng-container
+    *ngIf="activeTab === 'hr' && auth.isHRAdmin()">
+
+    <div
+      *ngIf="hrPending.length === 0"
+      class="alert alert-warning">
+
+      No manager leave requests awaiting HR approval.
+    </div>
+
+    <table
+      *ngIf="hrPending.length > 0"
+      class="table table-bordered">
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Reason</th>
+          <th>Workflow</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let leave of hrPending">
+
+          <td>{{ leave.id }}</td>
+
+          <td>{{ leave.startDate | date }}</td>
+
+          <td>{{ leave.endDate | date }}</td>
+
+          <td>{{ leave.reason }}</td>
+
+          <td>
+
+            <span class="badge bg-info">
+              Requires HR Approval
+            </span>
+
+          </td>
+
+          <td>
+
+            <button
+              class="btn btn-sm btn-success me-2"
+              (click)="approve(leave.id)">
+
+              Approve
+            </button>
+
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="reject(leave.id)">
+
+              Reject
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </ng-container>
+
+</div>

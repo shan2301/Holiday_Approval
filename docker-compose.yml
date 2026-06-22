@@ -1,0 +1,41 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: leave-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${SA_PASSWORD:-Password@123}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - leave-sql-data:/var/opt/mssql
+
+  api:
+    build:
+      context: ./backend/LeaveManagement.API
+      dockerfile: Dockerfile
+    container_name: leave-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      UseHttpsRedirection: "false"
+      Database__AutoMigrate: "true"
+      ConnectionStrings__DefaultConnection: >-
+        Server=sql,1433;Database=LeaveManagementDb;User Id=sa;Password=${SA_PASSWORD:-Password@123};TrustServerCertificate=True;
+      Jwt__Key: "${JWT_KEY:-ChangeThisToAStrongProductionSecretKey32CharsMin}"
+      Jwt__Issuer: LeaveManagementAPI
+      Jwt__Audience: LeaveManagementClient
+      Jwt__AccessTokenMinutes: "15"
+      Jwt__RefreshTokenDays: "7"
+      Security__MaxFailedLoginAttempts: "5"
+      Security__LockoutMinutes: "15"
+      Cors__AllowedOrigins__0: "${FRONTEND_URL:-http://localhost:4200}"
+      Email__Enabled: "false"
+      Email__FrontendBaseUrl: "${FRONTEND_URL:-http://localhost:4200}"
+    depends_on:
+      - sql
+
+volumes:
+  leave-sql-data:
